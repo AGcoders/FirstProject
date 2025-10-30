@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Store Dataset + SQL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Online Store Dataset</h1>
+        <p>Rendered with pandas • Run SQL with buttons</p>
+      </header>
+
+      <section class="actions">
+        <form method="post" action="{{ url_for('run_query') }}">
+          <button name="q" value="all" class="btn">All Orders</button>
+          <button name="q" value="top_products" class="btn">Top Products</button>
+          <button name="q" value="monthly_sales" class="btn">Monthly Sales</button>
+          <button name="q" value="region_breakdown" class="btn">Sales by Region</button>
+          <button name="q" value="avg_order_value" class="btn">Average Order Value</button>
+          <button name="q" value="high_value" class="btn">High-Value Orders</button>
+          <button name="q" value="repeat_customers" class="btn">Repeat Customers</button>
+          <button name="q" value="category_performance" class="btn">Category Performance</button>
+          <button name="q" value="status_breakdown" class="btn">Order Status</button>
+        </form>
+      </section>
+
+      <section class="meta">
+        <div class="meta-card">
+          <div>Total rows: <strong>{{ total_rows }}</strong></div>
+          <div>View: <strong>{{ title }}</strong></div>
+        </div>
+        <details class="sql-box">
+          <summary>Executed SQL</summary>
+          <pre><code>{{ last_sql }}</code></pre>
+        </details>
+      </section>
+
+      <section class="table-wrap">
+        {{ table_html | safe }}
+      </section>
+
+      <footer class="footer">
+        <small>Flask + pandas + SQLite</small>
+      </footer>
+    </main>
+  </body>
+  </html>
